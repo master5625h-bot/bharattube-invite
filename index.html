@@ -16,7 +16,7 @@ h1{font-weight:800;font-size:27px;line-height:1.2;margin:6px 0 10px;color:#b3101
 .join{position:absolute;left:50%;top:0;transform:translateX(-50%);display:block;white-space:nowrap;min-width:240px;text-align:center;text-decoration:none;border:0;background:#e11d2e;color:#fff;font:inherit;font-weight:600;font-size:17px;line-height:54px;height:54px;padding:0 24px;border-radius:999px;box-shadow:0 8px 20px rgba(225,29,46,.35)}
 .later{position:absolute;left:50%;top:84px;transform:translateX(-50%);border:2px solid #f1b9b9;background:#fff;color:#7a2a2a;font:inherit;font-size:16px;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08);touch-action:manipulation}
 .later.moved{transform:none;transition:left .22s cubic-bezier(.3,1.6,.5,1),top .22s cubic-bezier(.3,1.6,.5,1)}
-.note{margin:0;font-size:13px;color:#8a5a5a;text-align:center;max-width:380px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;max-width:100%;min-height:50px;padding:8px 18px;border-radius:999px;border:2px solid #e11d2e;background:#fff;color:#b3101f;font:inherit;font-weight:600;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;box-shadow:0 4px 14px rgba(225,29,46,.12)}.play:hover,.play:focus{background:#fff5f3}.play svg{width:20px;height:20px;flex:none}.playcap{margin:6px 0 0;font-size:12px;color:#8a5a5a}@media (max-width:345px){.play{font-size:14px;padding:8px 14px;gap:6px}.play svg{width:18px;height:18px}}.note{margin:0;font-size:13px;color:#8a5a5a;text-align:center;max-width:380px}
 @media (prefers-reduced-motion:reduce){.face,.later.moved{animation:none;transition:none}}
 </style></head><body>
 <div class="lang"><button id="en" class="on">English</button><button id="hi">हिंदी</button></div>
@@ -27,8 +27,8 @@ h1{font-weight:800;font-size:27px;line-height:1.2;margin:6px 0 10px;color:#b3101
 <p class="note" id="note"></p>
 <script>
 var API='https://script.google.com/macros/s/AKfycbxnjSWsozLEJkjuXinmAE78jcCz8hbb8RFt7wPzBgqdWbz1YchWp1JXuG_4Cu1G5Txq/exec';var D={state:'wait'};var lang='en',dodges=0,pos=null;
-var T={en:{hello:function(n){return n+' ji, you are invited!'},sub:'Your story, your voice, your videos. Bharat is waiting to watch, and we would love to have you on BharatTube.',join:'Join BharatTube',later:'Maybe later',n:['Hey, wait! My heart just skipped a beat 🥺','Too slow 😜','Think once more? We saved you a seat 🪑','The button is shy, not us 😄','Even this button needs a little chai break ☕','Our camera is already missing you 🎥'],off:'This invite is no longer active',offs:'Please ask the BharatTube team for a new one.',none:'Invite not found',nones:'Please check the link you received.'},
-hi:{hello:function(n){return n+' ji, aapko nimantran hai!'},sub:'Aapki kahani, aapki awaaz, aapke videos. Bharat dekhne ko taiyaar hai, aur hum aapko BharatTube par dekhna chahte hain.',join:'BharatTube se judiye',later:'Baad me',n:['Arre ruko! Dil dhadak gaya 🥺','Pakad ke dikhao 😜','Ek baar aur soch lo, aapki kursi rakhi hai 🪑','Button sharmila hai, hum nahi 😄','Is button ko bhi chai ka break chahiye ☕','Hamara camera aapko miss kar raha hai 🎥'],off:'Yeh nimantran ab active nahi hai',offs:'Kripya BharatTube team se naya nimantran maangiye.',none:'Nimantran nahi mila',nones:'Kripya mile hue link ko dobara check kijiye.'}};
+var T={en:{hello:function(n){return n+' ji, you are invited!'},sub:'Your story, your voice, your videos. Bharat is waiting to watch, and we would love to have you on BharatTube.',join:'Join BharatTube',later:'Maybe later',n:['Hey, wait! My heart just skipped a beat 🥺','Too slow 😜','Think once more? We saved you a seat 🪑','The button is shy, not us 😄','Even this button needs a little chai break ☕','Our camera is already missing you 🎥'],off:'This invite is no longer active',offs:'Please ask the BharatTube team for a new one.',none:'Invite not found',nones:'Please check the link you received.',play:'Download on Play Store',playcap:'Get the BharatTube app on your phone'},
+hi:{hello:function(n){return n+' ji, aapko nimantran hai!'},sub:'Aapki kahani, aapki awaaz, aapke videos. Bharat dekhne ko taiyaar hai, aur hum aapko BharatTube par dekhna chahte hain.',join:'BharatTube se judiye',later:'Baad me',n:['Arre ruko! Dil dhadak gaya 🥺','Pakad ke dikhao 😜','Ek baar aur soch lo, aapki kursi rakhi hai 🪑','Button sharmila hai, hum nahi 😄','Is button ko bhi chai ka break chahiye ☕','Hamara camera aapko miss kar raha hai 🎥'],off:'Yeh nimantran ab active nahi hai',offs:'Kripya BharatTube team se naya nimantran maangiye.',none:'Nimantran nahi mila',nones:'Kripya mile hue link ko dobara check kijiye.',play:'Play Store se download karo',playcap:'BharatTube app apne phone me le lijiye'}};
 var FACES=['🥰','😳','🥺','😣','😅','🙂'];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function render(){var t=T[lang],m=document.getElementById('main');m.innerHTML='';
@@ -45,7 +45,11 @@ function render(){var t=T[lang],m=document.getElementById('main');m.innerHTML=''
   var f=m.querySelector('.face');f.textContent=FACES[Math.min(dodges,5)];f.style.animation='none';void f.offsetWidth;f.style.animation='';
   m.querySelector('.nudge').textContent=t.n[(dodges-1)%6];l.className='later moved';l.style.left=x+'px';l.style.top=y+'px'}
  l.addEventListener('pointerenter',dodge);l.addEventListener('touchstart',dodge,{passive:false});l.addEventListener('click',dodge);
- b.appendChild(l);m.appendChild(b);}
+ b.appendChild(l);m.appendChild(b);
+ var pl=el('a','play');pl.href='https://play.google.com/store/apps/details?id=com.bharattube.android';pl.target='_blank';pl.rel='noopener noreferrer';pl.setAttribute('aria-label',t.play);
+ pl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e11d2e" d="M4 2.6c-.4.3-.6.8-.6 1.4v16c0 .6.2 1.1.6 1.4l8.9-9.4L4 2.6z"/><path fill="#ff6b6b" d="M16.8 8.1 13.9 6.5 5.6 1.9c-.5-.3-1-.3-1.5-.1l8.9 9.2 3.8-2.9z"/><path fill="#ffb3b3" d="M16.8 15.9 13 13 4.1 22.2c.5.2 1 .2 1.5-.1l8.3-4.6 2.9-1.6z"/><path fill="#c8101f" d="M20.4 10.6l-3.6-2.5L13 11l3.8 2.9 3.6-2.5c.9-.6.9-1.4 0-1.8z"/></svg>';
+ var sp=el('span','',t.play);pl.appendChild(sp);m.appendChild(pl);
+ m.appendChild(el('p','playcap',t.playcap));}
 document.getElementById('en').onclick=function(){lang='en';render()};document.getElementById('hi').onclick=function(){lang='hi';render()};
 render();
 (function(){var id=(new URLSearchParams(location.search).get('i')||'').replace(/[^a-z0-9]/gi,'').slice(0,40);
